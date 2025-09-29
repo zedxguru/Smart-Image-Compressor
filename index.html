@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Image Compressor</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="Assets/logo.jpeg" type="image/jpeg" />
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <img src="Assets/logo.jpeg" alt="Smart Image Compressor Logo" class="header-logo"/>
+
+        <nav class="main-nav">
+          <a href="#" onclick="switchTab('compressor',this); return false;">Image Compressor</a>
+          <a href="#" onclick="switchTab('exif',this); return false;">EXIF Tool</a>
+          <a href="#" onclick="switchTab('video',this); return false;">Video → Image</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="theme-switch-wrapper">
+          <label class="theme-switch" for="toggleTheme">
+            <input type="checkbox" id="toggleTheme" />
+            <div class="track">
+              <span class="icon-sun">☀️</span>
+              <span class="icon-moon">🌙</span>
+              <div class="thumb"></div>
+            </div>
+          </label>
+        </div>
+
+        <button class="login-btn">Login</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="hero-text">
+          <h1>Smart & Powerful Image Compression</h1>
+          <p>Easily compress, analyze, and manage your images and videos with our suite of tools.</p>
+          <button class="hero-cta-btn" onclick="switchTab('compressor',document.querySelector('.main-nav a'))">
+            Start Compressing
+          </button>
+        </div>
+        <div class="hero-tool">
+          <section id="compressor" class="tab active" role="tabpanel">
+          <h2>Compress Images</h2>
+
+          <label for="imageInput" class="upload-box" title="Click to upload images">
+            <div class="icon-wrapper">
+              <img src="Assets/upload-icon.png" alt="upload Icon" class="upload-icon"/>
+              <img id="uploadPreview" alt="Preview" class="upload-preview" />
+            </div>
+            <p class="upload-text">Browse File to Upload</p>
+          </label>
+          <input type="file" id="imageInput" accept="image/*" multiple style="display: none"/>
+
+          <div class="slider-container">
+            <h3>Set the Quality:</h3>
+            <label for="quality">Quality:<span id="qualityValue">0.7</span></label>
+            <input type="range" id="quality" min="0.1" max="1" step="0.1" value="0.7"/>
+          </div>
+          <div>
+            <button type="button" onclick="compressImages()">
+              Compress & Download
+            </button>
+          </div>
+          <div id="output" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <!--EXIF Tool Section-->
+      <section id="exif" class="tab" role="tabpanel" aria-hidden="true">
+        <h2>EXIF Viewer & Remover</h2>
+        <label
+          for="exifInput"
+          class="upload-box"
+          title="Click to upload image for EXIF"
+        >
+          <div class="icon-wrapper">
+            <img
+              src="Assets/upload-icon.png"
+              alt="upload Icon"
+              class="upload-icon"
+            />
+            <img id="exifPreview" alt="preview" class="upload-preview" />
+          </div>
+          <p class="upload-text">Click or tab to select image for EXIF</p>
+        </label>
+        <input type="file" id="exifInput" accept="image/*" style="display: none"/>
+        <div>
+          <button type="button" onclick="viewExif()">View EXIF</button>
+          <button type="button" onclick="removeExif()">Remove EXIF</button>
+        </div>
+
+        <div id="exifOutput" class="output-box" aria-live="polite"></div>
+      </section>
+
+      <!--Video To Image Section-->
+      <section id="video" class="tab" role="tabpanel" aria-hidden="true">
+        <h2>Video to Image Frame Compressor</h2>
+
+        <label  for="videoInput"  class="upload-box"  title="Click to upload a video">
+          <div class="icon-wrapper">
+            <img  src="Assets/upload-icon.png"  id="videoIcon"  alt="upload video Icon"  class="upload-icon"/>
+          </div>
+          <p class="upload-text">Click or tab to select a video</p>
+        </label>
+        
+        <video id="videoPreview" controls></video>
+        <input  type="file"  id="videoInput"  accept="video/*"  style="display: none"/>
+        <div class="frame-controls" style="margin-top: 12px">
+          <button onclick="extractFramesManual()">Extract Manual</button>
+          <button onclick="extractFramesAuto()">Extract Auto</button>
+        </div>
+        <div id="progress-text" style="margin-top: 10px;font-weight: bold;"></div>
+        <div id="frameGallery" aria-live="polite"></div>
+        <button id="downloadAllFramesBtn" style="display: none">
+          Download All Frames
+        </button>
+      </section>
+
+      <section id="features" class="features-section">
+        <div class="feature-box">
+          <div class="icon">🖼️</div>
+          <h3>Perfect Quality</h3>
+          <p>
+            We intelligently apply compression to retain image quality while
+            drastically reducing image size.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="icon">⚡</div>
+          <h3>Best Compression</h3>
+          <p>
+            Compress your images by up to 80% or more with lossy compression and
+            smart optimization.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="icon">👌</div>
+          <h3>Easy To Use</h3>
+          <p>
+            Just upload your images and our tool will do the magic. Even large
+            images compress within seconds.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="icon">📷</div>
+          <h3>Image Formats</h3>
+          <p>
+            Supports JPEG and PNG. You can compress up to 50 images at once.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="icon">🔒</div>
+          <h3>Privacy Guaranteed</h3>
+          <p>
+            Your files are safe. Uploaded images are encrypted and auto-deleted
+            after 6 hours.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="icon">❤️</div>
+          <h3>It's Free</h3>
+          <p>
+            Since 2025, we have compressed millions of images for free with no
+            watermarks or signups.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h4>About</h4>
+          <p>
+            Smart Image Compressor is a free online tool to compress your
+            images, handle EXIF data, and extract frames from videos.
+          </p>
+        </div>
+        <div class="footer-column">
+          <h4>Tools</h4>
+          <ul>
+            <li>
+              <a href="#" onclick="switchTab('compressor',document.querySelector('.main-nav a:nth-child(1)')); return false;">
+                Image Compressor
+              </a>
+            </li>
+            <li>
+              <a href="#" onclick="switchTab('exif',document.querySelector('.main-nav a:nth-child(2)')); return false;">
+                EXIF Tool
+              </a>
+            </li>
+            <li>
+              <a href="#" onclick="switchTab('video',document.querySelector('.main-nav a:nth-child(3)')); return false;">
+                Video to Image
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#">Twitter</a>
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Smart Image Compressor. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <!--Loader & Toast-->
+    <div id="loader" class="loader" aria-hidden="true"></div>
+    <div id="toast" class="toast" aria-hidden="true"></div>
+
+    <!--Libraries-->
+    <script src="libs/exif.min.js"></script>
+    <script src="libs/piexif.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exif-js/2.3.0/exif.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/hMatoba/piexifjs/piexif.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <!--Scripts Section-->
+    <script src="script.js"></script>
+    <script src="compressor.js"></script>
+    <script src="exif-tool.js"></script>
+    <script src="video-frame.js"></script>
+  </body>
+</html>
